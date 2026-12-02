@@ -101,12 +101,12 @@ namespace ClientPlugin.Patches
             //Sync.IsServer is backwards
             if (!Sync.IsServer)
             {
-                Instance.OnClickJoinGame(btn);
+                Instance.OnClickJoinWorld(btn);
                 return;
             }
             ShowSaveMenu(delegate 
             { 
-                Instance.OnClickJoinGame(btn);
+                Instance.OnClickJoinWorld(btn);
             }, SaveMenuModes.JoinGame);
 
         }
