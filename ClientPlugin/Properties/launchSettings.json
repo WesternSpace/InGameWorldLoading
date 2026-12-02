@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Interim": {
+      "commandName": "Executable",
+      "executablePath": "%appdata%\\Pulsar\\Interim.exe",
+      "workingDirectory": "%appdata%\\Pulsar",
+      "nativeDebugging": false,
+	  "hotReloadEnabled": true
+    }
+  }
+}

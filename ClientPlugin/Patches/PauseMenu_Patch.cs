@@ -18,16 +18,12 @@ using VRage.Utils;
 using VRageMath;
 using static Sandbox.Graphics.GUI.MyGuiScreenMessageBox;
 
-namespace InGameWorldLoading.Patches
+namespace ClientPlugin.Patches
 {
     [HarmonyPatch(typeof(MyGuiScreenMainMenu), "CreateInGameMenu")]
     internal class PauseMenu_Patch
     {
         private static MyGuiScreenMainMenu Instance;
-
-        private static readonly MethodInfo onNewGameMethod = AccessTools.Method(typeof(MyGuiScreenMainMenu), "OnNewGame");
-
-        private static readonly MethodInfo onJoinWorldMethod = AccessTools.Method(typeof(MyGuiScreenMainMenu), "OnJoinWorld");
 
         private static void Postfix(MyGuiScreenMainMenu __instance)
         {
@@ -70,47 +66,47 @@ namespace InGameWorldLoading.Patches
 
         }
 
-        private static void OpenNewGameMenu(MyGuiControlButton button)
+        private static void OpenNewGameMenu(MyGuiControlButton btn)
         {
             //Sync.IsServer is backwards
             if (!Sync.IsServer)
             {
-                onNewGameMethod.Invoke(Instance, null);
+                Instance.OnClickNewGame(btn);
                 return;
             }
 
             ShowSaveMenu(delegate 
             { 
-                onNewGameMethod.Invoke(Instance, null); 
+                Instance.OnClickNewGame(btn);
             }, SaveMenuModes.NewGame);
         }
 
-        private static void OpenLoadGameMenu(MyGuiControlButton button)
+        private static void OpenLoadGameMenu(MyGuiControlButton btn)
         {
             //Sync.IsServer is backwards
             if (!Sync.IsServer)
             {
-                MyGuiSandbox.AddScreen(new MyGuiScreenLoadSandbox());
+                Instance.OnClickLoad(btn);
                 return;
             }
 
             ShowSaveMenu(delegate 
-            { 
-                MyGuiSandbox.AddScreen(new MyGuiScreenLoadSandbox()); 
+            {
+                Instance.OnClickLoad(btn);
             }, SaveMenuModes.LoadGame);
         }
 
-        private static void OpenJoinGameMenu(MyGuiControlButton button)
+        private static void OpenJoinGameMenu(MyGuiControlButton btn)
         {
             //Sync.IsServer is backwards
             if (!Sync.IsServer)
             {
-                onJoinWorldMethod.Invoke(Instance, null);
+                Instance.OnClickJoinGame(btn);
                 return;
             }
             ShowSaveMenu(delegate 
             { 
-                onJoinWorldMethod.Invoke(Instance, null); 
+                Instance.OnClickJoinGame(btn);
             }, SaveMenuModes.JoinGame);
 
         }
